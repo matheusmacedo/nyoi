@@ -1,5 +1,5 @@
 import AppKit
-import ScouterCore
+import TallshotCore
 
 enum ScrollCaptureError: LocalizedError {
     case unreadableFrame
@@ -10,7 +10,7 @@ enum ScrollCaptureError: LocalizedError {
         switch self {
         case .unreadableFrame: "Couldn't read the captured frame."
         case .renderFailed: "Couldn't stitch the scrolling capture."
-        case .didNotScroll: "The page didn't scroll. Select an area over a scrollable part of the page. If you just allowed Accessibility, quit and reopen Scouter."
+        case .didNotScroll: "The page didn't scroll. Select an area over a scrollable part of the page. If you just allowed Accessibility, quit and reopen Tallshot."
         }
     }
 }

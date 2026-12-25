@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import Scouter
+@testable import Tallshot
 
 private struct Boom: Error {}
 

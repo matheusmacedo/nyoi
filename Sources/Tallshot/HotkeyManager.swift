@@ -1,6 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
-import ScouterCore
+import TallshotCore
 
 /// Carbon hotkeys work from any app without Accessibility permission.
 final class HotkeyManager {
@@ -24,7 +24,7 @@ final class HotkeyManager {
     }
 
     /// False when macOS refuses the shortcut. It accepts one that another app already uses, so
-    /// true doesn't mean Scouter is the only app listening.
+    /// true doesn't mean Tallshot is the only app listening.
     func register(_ shortcut: Shortcut, handler: @escaping () -> Void) -> Bool {
         let id = UInt32(handlers.count + 1)
         var ref: EventHotKeyRef?

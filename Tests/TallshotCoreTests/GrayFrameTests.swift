@@ -1,5 +1,5 @@
 import Testing
-@testable import ScouterCore
+@testable import TallshotCore
 
 struct GrayFrameTests {
     @Test func convertsCGImageWithTopRowFirst() throws {

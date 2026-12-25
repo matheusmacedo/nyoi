@@ -1,6 +1,6 @@
 import CoreGraphics
 import Testing
-@testable import ScouterCore
+@testable import TallshotCore
 
 struct StitchRendererTests {
     @Test func stacksSegmentsTopToBottom() throws {

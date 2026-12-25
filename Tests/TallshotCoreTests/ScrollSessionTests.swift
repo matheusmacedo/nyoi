@@ -1,5 +1,5 @@
 import Testing
-@testable import ScouterCore
+@testable import TallshotCore
 
 struct ScrollSessionTests {
     let page = makePage(height: 400)

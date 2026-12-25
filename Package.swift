@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "Scouter",
+    name: "Tallshot",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "ScouterCore"),
-        .executableTarget(name: "Scouter", dependencies: ["ScouterCore"]),
-        .testTarget(name: "ScouterCoreTests", dependencies: ["ScouterCore"]),
-        .testTarget(name: "ScouterTests", dependencies: ["Scouter", "ScouterCore"]),
+        .target(name: "TallshotCore"),
+        .executableTarget(name: "Tallshot", dependencies: ["TallshotCore"]),
+        .testTarget(name: "TallshotCoreTests", dependencies: ["TallshotCore"]),
+        .testTarget(name: "TallshotTests", dependencies: ["Tallshot", "TallshotCore"]),
     ],
     swiftLanguageModes: [.v5]
 )

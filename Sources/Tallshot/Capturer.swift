@@ -1,6 +1,6 @@
 import AppKit
 import ScreenCaptureKit
-import ScouterCore
+import TallshotCore
 
 struct Capture {
     let image: CGImage

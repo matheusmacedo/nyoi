@@ -1,6 +1,6 @@
 .build/
-Scouter.app/
+Tallshot.app/
 .DS_Store
 .superpowers/
-Resources/icon-preview.png
+dist/
 docs/superpowers/

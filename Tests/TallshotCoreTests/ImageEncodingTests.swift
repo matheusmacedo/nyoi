@@ -1,7 +1,7 @@
 import CoreGraphics
 import ImageIO
 import Testing
-@testable import ScouterCore
+@testable import TallshotCore
 
 struct ImageEncodingTests {
     @Test func pngRoundTripKeepsSize() throws {

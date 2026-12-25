@@ -1,5 +1,5 @@
 import AppKit
-import ScouterCore
+import TallshotCore
 
 extension Shortcut {
     var modifierFlags: NSEvent.ModifierFlags {
@@ -82,7 +82,7 @@ final class ShortcutsWindow: NSObject, NSWindowDelegate {
         stack.widthAnchor.constraint(equalToConstant: 360).isActive = true
 
         let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = "Scouter Shortcuts"
+        window.title = "Tallshot Shortcuts"
         window.isReleasedWhenClosed = false
         window.delegate = self
         let content = NSView()

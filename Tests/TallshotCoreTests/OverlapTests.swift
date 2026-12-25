@@ -1,5 +1,5 @@
 import Testing
-@testable import ScouterCore
+@testable import TallshotCore
 
 struct OverlapTests {
     let page = makePage(height: 300)

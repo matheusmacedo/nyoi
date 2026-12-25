@@ -1,6 +1,6 @@
 import CoreGraphics
 import Foundation
-@testable import ScouterCore
+@testable import TallshotCore
 
 func makeGrayImage(width: Int, height: Int, pixels: [UInt8]) -> CGImage {
     let data = CFDataCreate(nil, pixels, pixels.count)!

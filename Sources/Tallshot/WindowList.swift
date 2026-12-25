@@ -1,5 +1,5 @@
 import AppKit
-import ScouterCore
+import TallshotCore
 
 enum WindowList {
     static func current() -> [WindowInfo] {
