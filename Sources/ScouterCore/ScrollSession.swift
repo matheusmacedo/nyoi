@@ -30,6 +30,8 @@ let maxUnmatchedInARow = 3
 public struct ScrollSession {
     public private(set) var segments: [Segment]
     public private(set) var hasMoved = false
+    /// Frames placed by the requested scroll distance because nothing lined up.
+    public private(set) var guessedJoins = 0
     /// Sign for the scroll wheel delta. Negative scrolls down with standard settings.
     public private(set) var scrollSign: Int32 = -1
     public var height: Int { segments.reduce(0) { $0 + $1.rows.count } }
@@ -60,6 +62,7 @@ public struct ScrollSession {
         case .noMatch:
             guard hasMoved, unmatchedInARow < maxUnmatchedInARow else { return .finished(.lostTrack) }
             unmatchedInARow += 1
+            guessedJoins += 1
             return advance(to: frame, index: index,
                            overlap: Overlap(offset: expectedOffset, fixedTop: 0, fixedBottom: lastFixedBottom))
 

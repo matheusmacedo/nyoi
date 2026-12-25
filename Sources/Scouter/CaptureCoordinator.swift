@@ -4,7 +4,7 @@ import ScouterCore
 @MainActor
 final class CaptureCoordinator {
     private let capturer = Capturer()
-    private lazy var scrollCapturer = ScrollCapturer(capturer: capturer)
+    private lazy var scrollCapturer = ScrollCapturer(capture: capturer.captureRect)
     /// Set before the Task starts so a second press (of either area or scrolling capture) can't slip in before the first await.
     private var captureInProgress = false
     private let output: Output
@@ -13,13 +13,21 @@ final class CaptureCoordinator {
         self.output = output
     }
 
-    func captureScreen() {
+    func capture(_ action: CaptureAction) {
+        switch action {
+        case .area: captureArea()
+        case .screen: captureScreen()
+        case .scrolling: captureScrolling()
+        }
+    }
+
+    private func captureScreen() {
         guard Permissions.ensureScreenRecording() else { return }
         let point = Geometry.cgGlobal(fromAppKit: NSEvent.mouseLocation, primaryScreenHeight: Screens.primaryHeight)
         Task { await deliver { try await self.capturer.captureDisplay(containing: point) } }
     }
 
-    func captureArea() {
+    private func captureArea() {
         guard !captureInProgress else { return }
         guard Permissions.ensureScreenRecording() else { return }
         captureInProgress = true
@@ -33,7 +41,7 @@ final class CaptureCoordinator {
         }
     }
 
-    func captureScrolling() {
+    private func captureScrolling() {
         guard !captureInProgress else { return }
         guard Permissions.ensureScreenRecording(), Permissions.ensureAccessibility() else { return }
         captureInProgress = true
@@ -53,6 +61,7 @@ final class CaptureCoordinator {
             let capture = try await work()
             try await output.deliver(capture)
             NSSound(named: "Tink")?.play()
+            if let note = capture.note { Toast.show(note) }
         } catch {
             Alerts.show(error)
         }

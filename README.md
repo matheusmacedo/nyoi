@@ -16,7 +16,11 @@ Built for personal use. It runs locally and makes no network calls.
 | Ctrl+Shift+2 | The whole display under the mouse. |
 | Ctrl+Shift+3 | Scrolling capture. Select the part of the page to capture, and Scouter scrolls it and stitches the frames into one tall image. Esc stops early and keeps what it has. |
 
-The same actions are in the menu bar icon, along with **Save To…** for picking the folder (Desktop by default) and **Open Screenshots Folder**.
+The same actions are in the menu bar icon, along with **Save To…** for picking the folder (Desktop by default), **Open Screenshots Folder**, **Shortcuts…** for changing the keys, and **Open at Login**.
+
+Scouter warns you when macOS already uses a shortcut. macOS doesn't say when another app does, so if a second app reacts too, pick different keys.
+
+If a screenshot can't be saved, it's still on the clipboard. If a scrolling capture fails partway, Scouter saves what it has and tells you.
 
 Files are named like `Scouter 2026-09-30 at 14.03.22.png` and saved at Retina resolution with 144 dpi, so they open at their on-screen size.
 
@@ -32,7 +36,7 @@ scripts/bundle.sh        # builds a release binary and wraps it in Scouter.app
 open Scouter.app
 ```
 
-To keep it around, copy `Scouter.app` to `/Applications` and add it under System Settings > General > Login Items.
+To keep it around, copy `Scouter.app` to `/Applications` and turn on **Open at Login** in its menu.
 
 ### Permissions
 
@@ -62,9 +66,10 @@ Sticky headers and footers are detected two ways: rows that stay identical in pl
 
 ```
 Sources/ScouterCore/   pure logic, no UI: overlap detection, scroll session, stitching,
-                       coordinate conversion, window hit-testing, file naming, settings
+                       coordinate conversion, window hit-testing, file naming, settings, shortcuts
 Sources/Scouter/       AppKit and ScreenCaptureKit glue: menu bar, overlay, capture, hotkeys
 Tests/ScouterCoreTests Swift Testing suite for the core
+Tests/ScouterTests     saving and scrolling capture, with a fake page
 scripts/bundle.sh      build and package Scouter.app
 scripts/test.sh        run the tests
 scripts/make-icon.swift regenerate the app and menu bar icons from Resources/scouter-source.jpg

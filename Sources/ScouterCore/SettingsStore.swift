@@ -24,4 +24,22 @@ public final class SettingsStore {
         }
         set { defaults.set(newValue.path, forKey: Self.saveFolderKey) }
     }
+
+    public func shortcut(for action: CaptureAction) -> Shortcut {
+        guard let data = defaults.data(forKey: Self.key(action)),
+              let saved = try? JSONDecoder().decode(Shortcut.self, from: data) else { return action.defaultShortcut }
+        return saved
+    }
+
+    /// nil goes back to the default.
+    public func setShortcut(_ shortcut: Shortcut?, for action: CaptureAction) {
+        defaults.set(shortcut.flatMap { try? JSONEncoder().encode($0) }, forKey: Self.key(action))
+    }
+
+    /// The other capture already using this shortcut, if any.
+    public func action(using shortcut: Shortcut, besides action: CaptureAction) -> CaptureAction? {
+        CaptureAction.allCases.first { $0 != action && self.shortcut(for: $0).isSameKeys(as: shortcut) }
+    }
+
+    private static func key(_ action: CaptureAction) -> String { "shortcut.\(action.rawValue)" }
 }

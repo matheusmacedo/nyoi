@@ -8,6 +8,7 @@ let package = Package(
         .target(name: "ScouterCore"),
         .executableTarget(name: "Scouter", dependencies: ["ScouterCore"]),
         .testTarget(name: "ScouterCoreTests", dependencies: ["ScouterCore"]),
+        .testTarget(name: "ScouterTests", dependencies: ["Scouter", "ScouterCore"]),
     ],
     swiftLanguageModes: [.v5]
 )

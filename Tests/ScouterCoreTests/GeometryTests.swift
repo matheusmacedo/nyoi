@@ -34,4 +34,10 @@ struct GeometryTests {
         let rect = CGRect(x: -1000, y: -500, width: 100, height: 100)
         #expect(Geometry.displayLocal(rect, displayFrame: display) == CGRect(x: 920, y: 580, width: 100, height: 100))
     }
+
+    @Test func clampKeepsADragOnItsScreen() {
+        let screen = CGRect(x: -100, y: 0, width: 100, height: 50)
+        #expect(Geometry.clamp(CGPoint(x: 30, y: 60), to: screen) == CGPoint(x: 0, y: 50))
+        #expect(Geometry.clamp(CGPoint(x: -20, y: 10), to: screen) == CGPoint(x: -20, y: 10))
+    }
 }

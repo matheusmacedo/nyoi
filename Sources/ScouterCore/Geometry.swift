@@ -20,6 +20,10 @@ public enum Geometry {
         CGRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(a.x - b.x), height: abs(a.y - b.y))
     }
 
+    public static func clamp(_ point: CGPoint, to rect: CGRect) -> CGPoint {
+        CGPoint(x: min(max(point.x, rect.minX), rect.maxX), y: min(max(point.y, rect.minY), rect.maxY))
+    }
+
     /// ScreenCaptureKit's sourceRect is in points relative to the display's top left corner.
     public static func displayLocal(_ rect: CGRect, displayFrame: CGRect) -> CGRect {
         rect.offsetBy(dx: -displayFrame.minX, dy: -displayFrame.minY).integral

@@ -1,5 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
+import ScouterCore
 
 /// Carbon hotkeys work from any app without Accessibility permission.
 final class HotkeyManager {
@@ -22,17 +23,35 @@ final class HotkeyManager {
         Unmanaged.passUnretained(self).toOpaque(), &eventHandler)
     }
 
-    func register(keyCode: Int, modifiers: Int, handler: @escaping () -> Void) {
+    /// False when macOS refuses the shortcut. It accepts one that another app already uses, so
+    /// true doesn't mean Scouter is the only app listening.
+    func register(_ shortcut: Shortcut, handler: @escaping () -> Void) -> Bool {
         let id = UInt32(handlers.count + 1)
-        handlers[id] = handler
         var ref: EventHotKeyRef?
-        let status = RegisterEventHotKey(UInt32(keyCode), UInt32(modifiers),
+        let status = RegisterEventHotKey(shortcut.keyCode, shortcut.modifiers,
                                          EventHotKeyID(signature: OSType(0x534E_5042), id: id),
                                          GetApplicationEventTarget(), 0, &ref)
-        if status == noErr, let ref {
-            refs.append(ref)
-        } else {
-            NSLog("Scouter: couldn't register hotkey %d, another app may own it (status %d)", keyCode, status)
+        guard status == noErr, let ref else { return false }
+        handlers[id] = handler
+        refs.append(ref)
+        return true
+    }
+
+    func unregisterAll() {
+        refs.forEach { UnregisterEventHotKey($0) }
+        refs.removeAll()
+        handlers.removeAll()
+    }
+
+    /// Whether macOS itself has this shortcut turned on, under System Settings > Keyboard.
+    static func isUsedByMacOS(_ shortcut: Shortcut) -> Bool {
+        var list: Unmanaged<CFArray>?
+        guard CopySymbolicHotKeys(&list) == noErr, let entries = list?.takeRetainedValue() as? [[String: Any]] else { return false }
+        return entries.contains { entry in
+            guard entry[kHISymbolicHotKeyEnabled as String] as? Bool == true,
+                  let code = entry[kHISymbolicHotKeyCode as String] as? Int,
+                  let modifiers = entry[kHISymbolicHotKeyModifiers as String] as? Int else { return false }
+            return shortcut.matchesSystem(keyCode: UInt32(truncatingIfNeeded: code), modifiers: UInt32(truncatingIfNeeded: modifiers))
         }
     }
 }

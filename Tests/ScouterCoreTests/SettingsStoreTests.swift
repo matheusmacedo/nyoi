@@ -36,4 +36,25 @@ struct SettingsStoreTests {
             #expect(store.saveFolder == fallback)
         }
     }
+
+    @Test func shortcutsDefaultSaveAndReset() {
+        withDefaults { defaults in
+            let store = SettingsStore(defaults: defaults, defaultFolder: fallback)
+            #expect(store.shortcut(for: .screen).display == "⌃⇧2")
+            let new = Shortcut(keyCode: 96, modifiers: Shortcut.command, key: "\u{F708}")
+            store.setShortcut(new, for: .screen)
+            #expect(SettingsStore(defaults: defaults, defaultFolder: fallback).shortcut(for: .screen) == new)
+            store.setShortcut(nil, for: .screen)
+            #expect(store.shortcut(for: .screen) == CaptureAction.screen.defaultShortcut)
+        }
+    }
+
+    @Test func findsAShortcutAlreadyUsedByAnotherCapture() {
+        withDefaults { defaults in
+            let store = SettingsStore(defaults: defaults, defaultFolder: fallback)
+            let area = CaptureAction.area.defaultShortcut
+            #expect(store.action(using: area, besides: .screen) == .area)
+            #expect(store.action(using: area, besides: .area) == nil)
+        }
+    }
 }

@@ -5,6 +5,8 @@ import ScouterCore
 struct Capture {
     let image: CGImage
     let scale: CGFloat
+    /// Something the user should know about the result, like a scrolling capture that stopped early.
+    var note: String?
 }
 
 enum CaptureError: LocalizedError {

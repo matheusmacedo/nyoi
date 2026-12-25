@@ -15,6 +15,8 @@ final class SelectionOverlay {
     private var continuation: CheckedContinuation<SelectionResult, Never>?
     fileprivate var dragStart: NSPoint?
     fileprivate var dragCurrent: NSPoint?
+    /// A capture covers one display, so a drag stays on the screen it began on.
+    private var dragScreen = NSRect.zero
     private let allowsWindowMode: Bool
     private var windowList: [WindowInfo] = []
     fileprivate var inWindowMode = false
@@ -64,11 +66,12 @@ final class SelectionOverlay {
         windows.forEach { $0.contentView?.needsDisplay = true }
     }
 
-    fileprivate func mouseDown(at point: NSPoint) {
+    fileprivate func mouseDown(at point: NSPoint, screen: NSRect) {
         if inWindowMode {
             if let hovered { finish(.window(hovered)) }
             return
         }
+        dragScreen = screen
         dragStart = point
         dragCurrent = point
         redraw()
@@ -76,13 +79,13 @@ final class SelectionOverlay {
 
     fileprivate func mouseDragged(to point: NSPoint) {
         guard !inWindowMode else { return }
-        dragCurrent = point
+        dragCurrent = Geometry.clamp(point, to: dragScreen)
         redraw()
     }
 
     fileprivate func mouseUp(at point: NSPoint) {
         guard !inWindowMode else { return }
-        dragCurrent = point
+        dragCurrent = Geometry.clamp(point, to: dragScreen)
         // A click without a real drag resets instead of capturing a sliver.
         guard let rect = selection, rect.width >= 4, rect.height >= 4 else {
             dragStart = nil
@@ -157,7 +160,7 @@ private final class SelectionView: NSView {
         window?.convertPoint(toScreen: event.locationInWindow) ?? event.locationInWindow
     }
 
-    override func mouseDown(with event: NSEvent) { overlay.mouseDown(at: globalPoint(event)) }
+    override func mouseDown(with event: NSEvent) { overlay.mouseDown(at: globalPoint(event), screen: window?.frame ?? .zero) }
     override func mouseDragged(with event: NSEvent) { overlay.mouseDragged(to: globalPoint(event)) }
     override func mouseUp(with event: NSEvent) { overlay.mouseUp(at: globalPoint(event)) }
     override func keyDown(with event: NSEvent) { overlay.keyDown(event) }
