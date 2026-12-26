@@ -28,20 +28,33 @@ Files are named like `Nyoi 2026-09-30 at 14.03.22.png` and saved at Retina resol
 
 ## Install
 
-Nyoi is free and needs macOS 14 or later.
+Nyoi is free. There's no download yet, so you build it on your Mac, which takes a few commands. You need macOS 14 or later.
 
-**Download:** get the DMG from [Releases](../../releases/latest), open it and drag Nyoi to Applications.
+1. Install Apple's Command Line Tools, if you don't have them or Xcode:
 
-**Or build it yourself.** You need Xcode or the Command Line Tools (`xcode-select --install`).
+   ```bash
+   xcode-select --install
+   ```
 
-```bash
-git clone https://github.com/matheusmacedo/scouter-mac.git nyoi
-cd nyoi
-scripts/install.sh       # builds Nyoi.app and copies it to /Applications
-open /Applications/Nyoi.app
-```
+2. Get the code, build it and copy it to Applications:
+
+   ```bash
+   git clone https://github.com/matheusmacedo/scouter-mac.git nyoi
+   cd nyoi
+   scripts/install.sh
+   ```
+
+3. Open it. Its icon appears in the menu bar, not the Dock.
+
+   ```bash
+   open /Applications/Nyoi.app
+   ```
 
 To start it with your Mac, turn on **Open at Login** in its menu.
+
+**Update:** run `git pull && scripts/install.sh` in the `nyoi` folder, then open it again.
+
+**Uninstall:** turn off **Open at Login**, quit Nyoi, and delete it from Applications.
 
 ### Permissions
 
@@ -52,7 +65,7 @@ macOS asks for two permissions the first time:
 
 Turn Nyoi on in System Settings > Privacy & Security for each, then quit and reopen it.
 
-If you build it yourself, macOS asks for these again after each rebuild, because it ties them to the app's signature. To avoid that, create a certificate once in Keychain Access: Certificate Assistant > Create a Certificate, name it `Nyoi Dev`, set Identity Type to Self Signed Root and Certificate Type to Code Signing, then set it to Always Trust. `bundle.sh` uses it when it finds it.
+macOS may ask for these again after each update, because it ties them to the app's signature, which changes with every build. To avoid that, create a certificate once in Keychain Access: Certificate Assistant > Create a Certificate, name it `Nyoi Dev`, set Identity Type to Self Signed Root and Certificate Type to Code Signing, then set it to Always Trust. `bundle.sh` uses it when it finds it.
 
 If a grant gets stuck, reset it and reopen the app:
 
