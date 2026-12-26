@@ -1,5 +1,5 @@
-// Draws Resources/AppIcon.icns, the menu bar template images and docs/icon.png: a camera
-// viewfinder over a page too long to fit. Run from the repo root: swift scripts/make-icon.swift
+// Draws Resources/AppIcon.icns, the menu bar template images and docs/icon.png: a tall
+// capture frame around the Monkey King's staff. Run from the repo root: swift scripts/make-icon.swift
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -38,64 +38,41 @@ func rounded(_ rect: CGRect, _ radius: CGFloat) -> CGPath {
     CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
 }
 
-/// Four viewfinder corners around `rect`.
-func corners(_ rect: CGRect, arm: CGFloat, radius: CGFloat) -> CGPath {
+/// The top and bottom ends of a tall frame, open at the sides.
+func frameEnds(_ rect: CGRect, leg: CGFloat, radius: CGFloat) -> CGPath {
     let path = CGMutablePath()
-    for (x, dx) in [(rect.minX, CGFloat(1)), (rect.maxX, -1)] {
-        for (y, dy) in [(rect.minY, CGFloat(1)), (rect.maxY, -1)] {
-            path.move(to: CGPoint(x: x, y: y + dy * arm))
-            path.addArc(tangent1End: CGPoint(x: x, y: y), tangent2End: CGPoint(x: x + dx * arm, y: y), radius: radius)
-            path.addLine(to: CGPoint(x: x + dx * arm, y: y))
-        }
+    for (y, dy) in [(rect.minY, CGFloat(1)), (rect.maxY, -1)] {
+        path.move(to: CGPoint(x: rect.minX, y: y + dy * leg))
+        path.addArc(tangent1End: CGPoint(x: rect.minX, y: y), tangent2End: CGPoint(x: rect.midX, y: y), radius: radius)
+        path.addArc(tangent1End: CGPoint(x: rect.maxX, y: y), tangent2End: CGPoint(x: rect.maxX, y: y + dy * leg), radius: radius)
+        path.addLine(to: CGPoint(x: rect.maxX, y: y + dy * leg))
     }
     return path
 }
 
 func appIcon() -> CGImage {
     let ctx = context(1024)
-    let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
-    let shape = rounded(tile, 185)
-
+    let shape = rounded(CGRect(x: 100, y: 100, width: 824, height: 824), 185)
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0x000000, 0.35))
+    ctx.setShadow(offset: CGSize(width: 0, height: -12), blur: 28, color: color(0x000000, 0.3))
     ctx.addPath(shape)
-    ctx.setFillColor(color(0x0F5C5A))
+    ctx.setFillColor(color(0xF6F3EC))
     ctx.fillPath()
     ctx.restoreGState()
 
-    ctx.addPath(shape)
-    ctx.clip()
-    let background = CGGradient(colorsSpace: space, colors: [color(0x1FA394), color(0x0B4A50)] as CFArray, locations: [0, 1])!
-    ctx.drawLinearGradient(background, start: CGPoint(x: 512, y: tile.maxY), end: CGPoint(x: 512, y: tile.minY), options: [])
-
-    // The page starts inside the tile and runs off the bottom.
-    let page = CGRect(x: 352, y: 0, width: 320, height: 812)
-    ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -8), blur: 30, color: color(0x000000, 0.3))
-    ctx.addPath(rounded(page, 34))
-    ctx.setFillColor(color(0xFBF7EF))
-    ctx.fillPath()
-    ctx.restoreGState()
-
-    func bar(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat, _ hex: UInt32) {
-        ctx.addPath(rounded(CGRect(x: x, y: y, width: width, height: height), min(height / 2, 20)))
-        ctx.setFillColor(color(hex))
-        ctx.fillPath()
-    }
-    bar(394, 728, 150, 36, 0x0F5C5A)
-    bar(394, 672, 236, 22, 0xC9D3CC)
-    bar(394, 628, 190, 22, 0xC9D3CC)
-    bar(394, 436, 236, 156, 0xF6B44B)
-    bar(394, 380, 236, 22, 0xC9D3CC)
-    bar(394, 336, 236, 22, 0xC9D3CC)
-    bar(394, 292, 160, 22, 0xC9D3CC)
-    bar(394, 112, 236, 140, 0x8CCFC2)
-
-    ctx.addPath(corners(CGRect(x: 252, y: 312, width: 520, height: 400), arm: 118, radius: 44))
-    ctx.setStrokeColor(color(0xFF5A45))
-    ctx.setLineWidth(46)
+    ctx.addPath(frameEnds(CGRect(x: 336, y: 232, width: 352, height: 560), leg: 130, radius: 80))
+    ctx.setStrokeColor(color(0x17181C))
+    ctx.setLineWidth(68)
     ctx.setLineCap(.round)
     ctx.strokePath()
+
+    let staff = CGRect(x: 457, y: 342, width: 110, height: 340)
+    ctx.addPath(rounded(staff, 34))
+    ctx.clip()
+    ctx.setFillColor(color(0xFFC44D))
+    ctx.fill(staff)
+    ctx.setFillColor(color(0xE0392E))
+    ctx.fill(staff.insetBy(dx: 0, dy: 74))
     return ctx.makeImage()!
 }
 
@@ -103,13 +80,14 @@ func appIcon() -> CGImage {
 func menuIcon(_ size: Int) -> CGImage {
     let ctx = context(size)
     ctx.scaleBy(x: CGFloat(size) / 18, y: CGFloat(size) / 18)
-    ctx.addPath(rounded(CGRect(x: 6, y: 1, width: 6, height: 16), 1.5))
+    ctx.addPath(frameEnds(CGRect(x: 4, y: 2, width: 10, height: 14), leg: 3.5, radius: 2))
+    ctx.setStrokeColor(color(0x000000))
+    ctx.setLineWidth(2)
+    ctx.setLineCap(.round)
+    ctx.strokePath()
+    ctx.addPath(rounded(CGRect(x: 7.5, y: 5, width: 3, height: 8), 1))
     ctx.setFillColor(color(0x000000))
     ctx.fillPath()
-    ctx.addPath(corners(CGRect(x: 2, y: 4, width: 14, height: 10), arm: 2.5, radius: 1))
-    ctx.setStrokeColor(color(0x000000))
-    ctx.setLineWidth(1.5)
-    ctx.strokePath()
     return ctx.makeImage()!
 }
 
