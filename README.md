@@ -39,7 +39,7 @@ Nyoi is free. There's no download yet, so you build it on your Mac, which takes 
 2. Get the code, build it and copy it to Applications:
 
    ```bash
-   git clone https://github.com/matheusmacedo/scouter-mac.git nyoi
+   git clone https://github.com/matheusmacedo/nyoi.git
    cd nyoi
    scripts/install.sh
    ```
