@@ -1,5 +1,5 @@
 import AppKit
-import TallshotCore
+import NyoiCore
 
 enum OutputError: LocalizedError {
     case encodingFailed

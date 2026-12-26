@@ -1,5 +1,5 @@
 import Testing
-@testable import TallshotCore
+@testable import NyoiCore
 
 struct ShortcutTests {
     @Test func needsControlOrCommand() {

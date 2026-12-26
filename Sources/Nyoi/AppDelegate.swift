@@ -1,5 +1,5 @@
 import AppKit
-import TallshotCore
+import NyoiCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -34,7 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let unusable = refused.map(settings.shortcut) + clashes
         if !unusable.isEmpty {
             let list = unusable.map(\.display).joined(separator: ", ")
-            Toast.show("\(list) may not work because macOS uses it. Change it under Shortcuts… in the Tallshot menu.")
+            Toast.show("\(list) may not work because macOS uses it. Change it under Shortcuts… in the Nyoi menu.")
         }
     }
 

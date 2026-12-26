@@ -1,6 +1,6 @@
 import AppKit
 import ScreenCaptureKit
-import TallshotCore
+import NyoiCore
 
 struct Capture {
     let image: CGImage

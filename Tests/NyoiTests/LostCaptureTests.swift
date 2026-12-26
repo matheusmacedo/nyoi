@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import Tallshot
+@testable import Nyoi
 
 private struct Boom: Error {}
 

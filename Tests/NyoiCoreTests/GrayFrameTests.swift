@@ -1,5 +1,5 @@
 import Testing
-@testable import TallshotCore
+@testable import NyoiCore
 
 struct GrayFrameTests {
     @Test func convertsCGImageWithTopRowFirst() throws {

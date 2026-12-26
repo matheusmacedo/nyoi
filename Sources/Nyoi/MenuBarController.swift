@@ -1,5 +1,5 @@
 import AppKit
-import TallshotCore
+import NyoiCore
 
 @MainActor
 final class MenuBarController: NSObject, NSMenuDelegate {
@@ -36,7 +36,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         loginItem = login
         menu.addItem(login)
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Tallshot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Nyoi", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
     }
 
@@ -51,13 +51,13 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         loginItem?.state = LoginItem.isOn ? .on : .off
     }
 
-    /// The tallshot outline from the bundle, tinted by macOS for light and dark menu bars.
+    /// The nyoi outline from the bundle, tinted by macOS for light and dark menu bars.
     private static func menuBarIcon() -> NSImage? {
         guard let icon = NSImage(named: "MenuBarIcon") else {
-            return NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Tallshot")
+            return NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Nyoi")
         }
         icon.isTemplate = true
-        icon.accessibilityDescription = "Tallshot"
+        icon.accessibilityDescription = "Nyoi"
         return icon
     }
 

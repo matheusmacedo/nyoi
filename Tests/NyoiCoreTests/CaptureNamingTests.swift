@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import TallshotCore
+@testable import NyoiCore
 
 struct CaptureNamingTests {
     let utc = TimeZone(identifier: "UTC")!
@@ -12,7 +12,7 @@ struct CaptureNamingTests {
     }
 
     @Test func fileNameHasDateAndTime() {
-        #expect(CaptureNaming.fileName(for: sampleDate(), timeZone: utc) == "Tallshot 2026-09-30 at 14.03.22.png")
+        #expect(CaptureNaming.fileName(for: sampleDate(), timeZone: utc) == "Nyoi 2026-09-30 at 14.03.22.png")
     }
 
     @Test func uniqueURLAddsCounterWhenNameIsTaken() throws {
@@ -20,14 +20,14 @@ struct CaptureNamingTests {
         defer { try? FileManager.default.removeItem(at: dir) }
 
         let first = CaptureNaming.uniqueURL(in: dir, date: sampleDate(), timeZone: utc)
-        #expect(first.lastPathComponent == "Tallshot 2026-09-30 at 14.03.22.png")
+        #expect(first.lastPathComponent == "Nyoi 2026-09-30 at 14.03.22.png")
 
         FileManager.default.createFile(atPath: first.path, contents: Data())
         let second = CaptureNaming.uniqueURL(in: dir, date: sampleDate(), timeZone: utc)
-        #expect(second.lastPathComponent == "Tallshot 2026-09-30 at 14.03.22 (2).png")
+        #expect(second.lastPathComponent == "Nyoi 2026-09-30 at 14.03.22 (2).png")
 
         FileManager.default.createFile(atPath: second.path, contents: Data())
         let third = CaptureNaming.uniqueURL(in: dir, date: sampleDate(), timeZone: utc)
-        #expect(third.lastPathComponent == "Tallshot 2026-09-30 at 14.03.22 (3).png")
+        #expect(third.lastPathComponent == "Nyoi 2026-09-30 at 14.03.22 (3).png")
     }
 }

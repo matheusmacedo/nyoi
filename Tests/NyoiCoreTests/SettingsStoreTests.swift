@@ -1,12 +1,12 @@
 import Foundation
 import Testing
-@testable import TallshotCore
+@testable import NyoiCore
 
 struct SettingsStoreTests {
-    let fallback = URL(fileURLWithPath: "/tmp/tallshot-default", isDirectory: true)
+    let fallback = URL(fileURLWithPath: "/tmp/nyoi-default", isDirectory: true)
 
     func withDefaults(_ body: (UserDefaults) throws -> Void) rethrows {
-        let suite = "tallshot-tests-\(UUID().uuidString)"
+        let suite = "nyoi-tests-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         try body(defaults)

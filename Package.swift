@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "Tallshot",
+    name: "Nyoi",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "TallshotCore"),
-        .executableTarget(name: "Tallshot", dependencies: ["TallshotCore"]),
-        .testTarget(name: "TallshotCoreTests", dependencies: ["TallshotCore"]),
-        .testTarget(name: "TallshotTests", dependencies: ["Tallshot", "TallshotCore"]),
+        .target(name: "NyoiCore"),
+        .executableTarget(name: "Nyoi", dependencies: ["NyoiCore"]),
+        .testTarget(name: "NyoiCoreTests", dependencies: ["NyoiCore"]),
+        .testTarget(name: "NyoiTests", dependencies: ["Nyoi", "NyoiCore"]),
     ],
     swiftLanguageModes: [.v5]
 )

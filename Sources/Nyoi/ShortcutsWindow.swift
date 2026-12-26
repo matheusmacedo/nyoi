@@ -1,5 +1,5 @@
 import AppKit
-import TallshotCore
+import NyoiCore
 
 extension Shortcut {
     var modifierFlags: NSEvent.ModifierFlags {
@@ -82,7 +82,7 @@ final class ShortcutsWindow: NSObject, NSWindowDelegate {
         stack.widthAnchor.constraint(equalToConstant: 360).isActive = true
 
         let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = "Tallshot Shortcuts"
+        window.title = "Nyoi Shortcuts"
         window.isReleasedWhenClosed = false
         window.delegate = self
         let content = NSView()
