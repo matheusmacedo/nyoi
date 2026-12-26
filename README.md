@@ -50,7 +50,11 @@ Nyoi is free. There's no download yet, so you build it on your Mac, which takes 
    open /Applications/Nyoi.app
    ```
 
+4. Press Ctrl+Shift+1. macOS asks for permission the first time, as described under [Permissions](#permissions).
+
 To start it with your Mac, turn on **Open at Login** in its menu.
+
+Please read the [disclaimers](#disclaimers) before you use it.
 
 **Update:** run `git pull && scripts/install.sh` in the `nyoi` folder, then open it again.
 
@@ -116,6 +120,15 @@ This needs an Apple Developer Program membership and full Xcode.
 ## The name
 
 Say "nyoy". Nyoi-bō is the Japanese name for the Monkey King's staff in *Journey to the West*, which grows as long as its owner wants.
+
+## Disclaimers
+
+- **No warranty.** Nyoi is a free personal project, provided as is. Check that a capture came out right before you rely on it, especially a scrolling one.
+- **Not reviewed by Apple.** Nyoi isn't in the App Store and isn't notarized. You build it from the source here, so you can read what it does first.
+- **What the permissions allow.** Screen Recording lets an app see everything on your screen, and Accessibility lets it control other apps. Nyoi uses the first to take the captures you ask for. It uses the second only during a scrolling capture, to scroll the page and notice Esc. You can skip Accessibility if you don't use scrolling capture.
+- **Your captures stay on your Mac.** Nyoi makes no network calls. Captures go to the folder you pick and to the clipboard, where other apps can read them. If that folder syncs, like a Desktop in iCloud, so do they.
+- **Be careful what you capture.** You're responsible for having the right to capture and share what's on your screen.
+- **Not affiliated with anyone.** Nyoi isn't connected to or endorsed by Apple, CleanShot X, or Dragon Ball and its rights holders. Their names and trademarks belong to them. The icon is original.
 
 ## License
 
